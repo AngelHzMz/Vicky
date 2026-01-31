@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Vicki ❤️</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Shadows+Into+Light&family=Montserrat:wght@300;400;600&family=Cormorant+Garamond:ital,wght@1,600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --pink-accent: #ff6b95;
+            --pink-soft: #ffd1dc;
+            --text-dark: #2d3436;
+            --card-bg: rgba(255, 255, 255, 0.95);
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #1a0f14 0%, #4a2630 100%);
+            font-family: 'Montserrat', sans-serif;
+            overflow: hidden;
+        }
+
+        /* --- NUEVOS ESTILOS PARA MENÚS --- */
+        .overlay-screen {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, #1a0f14 0%, #4a2630 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            text-align: center;
+            color: white;
+            transition: opacity 0.5s ease;
+        }
+
+        .menu-title {
+            font-family: 'Shadows Into Light', cursive;
+            font-size: 3.5rem;
+            margin-bottom: 30px;
+            color: var(--pink-soft);
+        }
+
+        .btn-menu {
+            background: var(--pink-accent);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 30px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            margin: 10px;
+            transition: 0.3s;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+        }
+
+        .btn-menu:hover { transform: scale(1.1); background: #ff8fa3; }
+
+        /* --- ANIMACIONES DE FONDO --- */
+        .bg-animation-container {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .bokeh span {
+            position: absolute;
+            width: 50px; height: 50px;
+            background: rgba(255, 182, 193, 0.4);
+            border-radius: 50%;
+            filter: blur(20px);
+            animation: moveShape 25s linear infinite;
+        }
+        .bokeh span:nth-child(1) { top: 20%; left: 20%; transform: scale(1.5); animation-duration: 35s; }
+        .bokeh span:nth-child(2) { top: 60%; left: 80%; transform: scale(1.2); animation-duration: 45s; }
+
+        .floating-hearts li {
+            position: absolute;
+            list-style: none;
+            width: 20px; height: 20px;
+            background: rgba(255, 105, 180, 0.6);
+            animation: animateHearts 25s linear infinite;
+            bottom: -150px;
+            clip-path: path('M10,3.5 C10,1.5 8.5,0 6.5,0 S3,1.5 3,3.5 C3,5 4,6.5 10,12 C16,6.5 17,5 17,3.5 C17,1.5 15.5,0 13.5,0 S10,1.5 10,3.5 Z');
+        }
+        .floating-hearts li:nth-child(1) { left: 25%; width: 30px; height: 30px; animation-duration: 20s; }
+        .floating-hearts li:nth-child(2) { left: 70%; width: 40px; height: 40px; animation-duration: 18s; }
+
+        @keyframes moveShape { 
+            0%, 100% { transform: translate(0, 0); } 
+            50% { transform: translate(100px, -100px); } 
+        }
+        @keyframes animateHearts {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            50% { opacity: 0.8; }
+            100% { transform: translateY(-1000px) rotate(720deg); opacity: 0; }
+        }
+
+        .container {
+            background: var(--card-bg);
+            width: 90%;
+            max-width: 680px;
+            padding: 45px;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 10;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            text-align: center;
+            max-height: 90vh;
+            overflow-y: auto;
+            display: none; /* Oculto hasta que pasen los menús */
+        }
+
+        .heart-header {
+            font-size: 3rem;
+            color: var(--pink-accent);
+            margin-bottom: 25px;
+            animation: heartbeat 2.5s infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            15% { transform: scale(1.15); }
+        }
+
+        .pink-letter {
+            color: #c2185b;
+            font-family: 'Shadows Into Light', cursive;
+            font-size: 1.6rem;
+            line-height: 1.4;
+            text-align: justify;
+            margin-bottom: 25px;
+            background: #fff0f6;
+            padding: 20px;
+            border-left: 5px solid var(--pink-accent);
+            border-radius: 4px 15px 15px 4px;
+            display: none;
+        }
+
+        .black-text {
+            color: var(--text-dark);
+            font-size: 1rem;
+            line-height: 1.6;
+            text-align: left;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .section { display: none; }
+        .section.active { display: block; }
+
+        .btn-next {
+            background: linear-gradient(45deg, var(--pink-accent), #ff8fa3);
+            color: white;
+            border: none;
+            padding: 14px 35px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-top: 10px;
+            transition: 0.3s;
+            display: none;
+        }
+
+        .btn-next:hover { transform: scale(1.05); box-shadow: 0 5px 15px rgba(255,107,149,0.4); }
+
+        .actions { margin-top: 40px; display: flex; justify-content: center; gap: 20px; opacity: 0; transition: 1s; }
+        .btn-yes { background: #2ecc71; color: white; border: none; padding: 15px 50px; border-radius: 35px; font-size: 1.2rem; font-weight: bold; cursor: pointer; }
+        .btn-no { background: #e74c3c; color: white; border: none; padding: 15px 50px; border-radius: 35px; cursor: pointer; position: relative; }
+    </style>
+</head>
+<body>
+
+    <div id="portada" class="overlay-screen">
+        <h1 class="menu-title">Para Vicki ❤️</h1>
+        <button class="btn-menu" onclick="irAlMenu()">Empezar</button>
+    </div>
+
+    <div id="menuEstado" class="overlay-screen" style="display:none;">
+        <h2 class="menu-title">¿Cómo te sientes hoy, mi niña bonita❤️?</h2>
+        <div>
+            <button class="btn-menu" onclick="empezarCarta()">Bien :3</button>
+            <button class="btn-menu" onclick="empezarCarta()">Masomenoss</button>
+            <button class="btn-menu" onclick="empezarCarta()">Mal:(</button>
+        </div>
+    </div>
+
+    <audio id="bgMusic" autoplay>
+        <source src="musica.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="bg-animation-container">
+        <div class="bokeh"><span></span><span></span></div>
+        <ul class="floating-hearts"><li></li><li></li><li></li><li></li></ul>
+    </div>
+
+    <div class="container" id="main-card">
+        <div class="heart-header">💖</div>
+        
+        <div class="section active" id="sec1">
+            <div class="pink-letter" id="t1p">
+                "Wolaaa :3
+Con esta carta quiero dejar en claro y con toda sinceridad, el compromiso y la responsabilidad con Vicki como verdaderamente se merece.
+Quiero escribir estas palabras con todo el amor y cariño que  le tengo, para hacer saber,  de todo corazón, lo que significa para mí y lo que quiero para Vicki. 
+Primero que nada a decir que;"
+            </div>
+            <div class="black-text" id="t1b_q">Te suena?</div>
+            <button class="btn-next" id="btn_q" onclick="finishSec1()">Siguiente</button>
+            
+            <div id="sec1_extra" style="display:none;">
+                <div class="black-text" id="t1b_f" style="margin-top: 20px;">
+                    Sí, la primer carta en la que dejaba en claro que es lo que quería para tidesde un inicio. Te digo algo? sigue estando vigente para mí, niña hermosa. Lo seguira estando, quiero que lo sepas
+                </div>
+                <button class="btn-next" id="btn1" onclick="showNext(1)">Continuar leyendo...</button>
+            </div>
+        </div>
+
+        <div class="section" id="sec2">
+            <div class="black-text" id="t2b">
+                Y no es nada fácil encontrar las palabras correctas ahora mismo cuando sé que te hice daño, pero necesito y tengo que intentarlo, porque tú lo vales y porque lo nuestro significa demasiado para mí como para quedarme callado sin intentarlo, porque contigo si a todo, y porque te lo prometí:
+            </div>
+            <div class="pink-letter" id="t2p">
+                "No estoy aquí solo por un ratito. Estoy aquí para cuidarla, para hacerla sentir especial cada día, para abrazarla cuando más lo necesite, para escucharla sin prisa, para acompañarla en sus risas y en sus días difíciles. Estoy aquí para quererla con todo mi ser, para protegerla, para admirarla, para motivarla a ser la mejor versión de si misma.. Respetarla. Quererla Y lo más importante, para amarla con todo mi corazóncito, si es que así, ella lo desea;)"
+            </div>
+            <button class="btn-next" id="btn2" onclick="showNext(2)">Seguir leyendo...</button>
+        </div>
+
+        <div class="section" id="sec3">
+            <div class="black-text" id="t3b">
+                Quiero empezar diciéndote, desde lo más profundo de mi corazón, perdoname mi vida, se que puedo repetir la palabra pero mereces más que un solo perdon. Me arrepiento haberte lastimado, lamento no haber estado a la altura de lo que mereces y me arrepiento mucho más de lo que crees en cada momento en el que mis acciones o mis palabras te hicieron dudar de mí o de lo que siento por ti.
+                Quise expresarme porque tenia miedo de que esto algún día fuera más que solo dos simples desconocidos que se amaron tanto pero las inseguridades les ganaron, no fue asi, y no quiero que pase, no fue lo correcto el como lo dije, me equivoqué en la forma. No me considero una persona agresiva y nunca te haría daño, quiero que lo sepas, de niño vi como es que mi papá maltrataba a mi mamá, y fue lo peor que pude ver. Romper ese círculo está en mis manos, jamás pondría una mano en ti de mala forma porque así lo dije de igual manera:
+            </div>
+            <div class="pink-letter" id="t3p">
+                "Mi promesa es tratarla siempre con delicadeza y con mi gran respeto nunca fallarle y dar lo mejor de mí para verla feliz a mi lado, el cual es mi objetivo. Quiero ser el motivo de su sonrisa, siempre"
+            </div>
+            <div class="black-text" id="t3b2">
+                Tratarte con delicadeza es lo que estará en prioridad siempre. Tú eres una persona increíble mi amor, con un corazón hermoso, y lo sabes, y me duele saber que fui yo quien causó tristeza en alguien a quien amo tanto y que no merece ningún mal trato. No hay excusas que justifiquen lo que pasó. Asumo completamente mi error y acepto la responsabilidad de lo que hice, porque sé que cuando se ama de verdad, también se debe saber reconocer cuando uno falla.
+                Quiero que sepas que mis sentimientos por ti son reales y fuertes desde que empezó todo, no ha cambiado en lo absoluto. Mis inseguridades está vez me ganaron en lo absoluto, causo daño colateral, a mi y a ti. Me arrepiento completamente.
+            </div>
+            <button class="btn-next" id="btn3" onclick="showNext(3)">Falta poquito...</button>
+        </div>
+
+        <div class="section" id="sec4">
+            <div class="black-text" id="t4b">
+                Todo lo que compartimos nena, las risass, conversaciónes profundas sobre nuestra propia vida y aunque quizás raras en su momento créeme que así cada momento a tu lado, es algo que guardo con muchisisimo cariño, mucho más de lo que tú piensas, me haces feliz Vicky, simplemente encontré mucha felicidad y amor en ti, Por eso me duele tanto pensar que pude poner en riesgo algo tan bonito y que no quisiera por nada del mundo que se rompiera por un tema así, por eso así, te quiero pedir una propuesta que viene desde lo más profundo de mi ser, y espero puedas tomarme la palabra con confianza y que puedas con tu corazoncito abierto escucharla y tomarla en cuenta:
+
+                ¿Confiarías en qué estoy dispuesto a aprender, a cambiar, a crecer , a superar y a hecharle muchsisisisisisimas ganas no solo por ti, sino por nosotros? Me dejarías intentar una vez mas demostrar que puedo ser una mejor persona, alguien que te haga sentir segura, valorada y amada todos los días mientras tu me lo permitas? Que me dejes escucharte, entender cómo te sientes y respetar tu tiempo y tus emociones, sin presionarte?
+                Sé que presionarte de manera desesperada estuvo mal. No lo volveré a hacer. Todo será sin prisa, a su tiempo, porque así las cosas verdaderas se construyen mejor ❤️‍🩹
+
+                Gracias por existir, por ser como eres y por todo el amor que me has dado. Pase lo que pase, siempre voy a agradecer haberte tenido en mi vida, que cada que me recuerdes, sea sin rencor y que sea más que pura felicidad y tranquilidad. Ojalá me des la oportunidad de demostrarte con hechos, y no solo con palabras, que mi arrepentimiento se note más que sincero y que mi amor por ti, verdadero.
+                Con todo mi amor.
+            </div>
+            <div class="pink-letter" id="t4p">
+                "Sé que Vicki es una niña increíblemente linda, y aunque tal vez no siempre ha recibido el trato que merece, quiero que sepa que para mí, es lo más bonito y valioso. Merece todo lo bueno, lo más tierno, lo más dulce que este mundo puede ofrecerle"
+            </div>
+            <div class="black-text" id="t4f">
+                Sin duda sigo pensando que eres una niña increíblemente linda, y que eres lo más bonito y valioso que tengo en mi corta y pequeña vida. Mereces lo bueno, lo tierno, lo bonito, lo dulce, lo amable de todo el mundo. Estaré aquí para seguir cuidándote y estar en tus malas rachitas.
+            </div>
+
+            <div class="actions" id="action-btns">
+                <button class="btn-yes" onclick="finish()">SÍ, ACEPTO ❤️</button>
+                <button class="btn-no" id="noBtn" onmouseover="moveNo()">NO</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const audio = document.getElementById('bgMusic');
+        const segundaCancion = "musica3.mp3";
+
+        // Función para pasar de Portada a Menú de Estado
+        function irAlMenu() {
+            document.getElementById('portada').style.display = 'none';
+            document.getElementById('menuEstado').style.display = 'flex';
+            // Empezar música al primer clic real del usuario
+            audio.volume = 0.5;
+            audio.play().catch(e => console.log("Esperando interacción"));
+        }
+
+        // Función para empezar la carta después del menú
+        function empezarCarta() {
+            document.getElementById('menuEstado').style.display = 'none';
+            document.getElementById('main-card').style.display = 'block';
+            
+            // Iniciar el efecto de escritura de la carta original
+            setTimeout(() => {
+                typeWriter('t1p', 25, () => {
+                    typeWriter('t1b_q', 25, () => {
+                        document.getElementById('btn_q').style.display = "inline-block";
+                    });
+                });
+            }, 500);
+        }
+
+        // Lógica de cambio de música automática
+        audio.addEventListener('ended', function() {
+            audio.src = segundaCancion;
+            audio.load();
+            audio.play();
+        });
+
+        // FUNCIONES ORIGINALES (SIN CAMBIOS)
+        function typeWriter(id, speed, callback) {
+            const el = document.getElementById(id);
+            const text = el.innerHTML;
+            el.innerHTML = "";
+            el.style.display = "block";
+            let i = 0;
+            let isTag = false;
+            function typing() {
+                if (i < text.length) {
+                    let char = text.charAt(i);
+                    if (char === "<") isTag = true;
+                    if (char === ">") isTag = false;
+                    el.innerHTML += char;
+                    i++;
+                    setTimeout(typing, isTag ? 0 : speed);
+                } else if (callback) callback();
+            }
+            typing();
+        }
+
+        function finishSec1() {
+            document.getElementById('btn_q').style.display = "none";
+            document.getElementById('sec1_extra').style.display = "block";
+            typeWriter('t1b_f', 25, () => {
+                document.getElementById('btn1').style.display = "inline-block";
+            });
+        }
+
+        function showNext(current) {
+            document.getElementById('sec' + current).style.display = 'none';
+            const next = document.getElementById('sec' + (current + 1));
+            next.classList.add('active');
+
+            if(current === 1) {
+                typeWriter('t2b', 25, () => { typeWriter('t2p', 25, () => { document.getElementById('btn2').style.display = "inline-block"; }); });
+            } else if(current === 2) {
+                typeWriter('t3b', 25, () => { typeWriter('t3p', 25, () => { 
+                    typeWriter('t3b2', 25, () => {
+                        document.getElementById('btn3').style.display = "inline-block"; 
+                    });
+                }); });
+            } else if(current === 3) {
+                typeWriter('t4b', 25, () => {
+                    typeWriter('t4p', 25, () => {
+                        typeWriter('t4f', 25, () => {
+                            document.getElementById('action-btns').style.opacity = "1";
+                        });
+                    });
+                });
+            }
+        }
+
+        function moveNo() {
+            const btn = document.getElementById('noBtn');
+            const x = Math.random() * (window.innerWidth - btn.offsetWidth - 50);
+            const y = Math.random() * (window.innerHeight - btn.offsetHeight - 50);
+            btn.style.position = 'fixed';
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+        }
+
+        function finish() {
+            document.getElementById('main-card').innerHTML = `
+                <div class="heart-header" style="font-size: 5rem;">🎆💖🎆</div>
+                <h1 style="font-family: 'Shadows Into Light', cursive; color: #d63384;">¡Gracias, mi vida!</h1>
+                <p style="text-align:center; color: #333; font-size: 1.2rem;">Te prometo que valdrá la pena. Te amo infinitamente, Vicki. Gracias por hacerme tan feliz, por hacerme sentir seguro y amado. Agradezco con mi vida ❤️</p>
+            `;
+        }
+    </script>
+</body>
+</html>
